@@ -1,0 +1,1 @@
+9 Dec 2026: PostgreSQL setup, booking_dev/booking_test creation, SQL-1 practice, SPEC & DECISIONS drafting
