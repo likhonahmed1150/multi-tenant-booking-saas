@@ -21,8 +21,6 @@ function errormiddleware(error, req, res, next) {
         message = ' Invalid ID or data format.';
     }
 
-
-
     const response = {
         success: false,
         status,
@@ -38,4 +36,4 @@ function errormiddleware(error, req, res, next) {
 }
 
 
-module.exports = errormiddleware ;
+module.exports = errormiddleware;
