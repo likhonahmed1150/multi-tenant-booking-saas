@@ -10,7 +10,7 @@ const pool = new Pool({ connectionString })  // কানেকশন পুল 
 
 const testConnection = async () => {
 
-    const result = await pool.query('SELECT NOW()');  // টেস্ট করার জন্ন একটা নরমাল টাইম কোয়েরি (GET) পাঠানো হলো / await + pg package এর কারনে আউটপুট রেজাল্ট এ সেভ হয় । 
+    const result = await pool.query('SELECT NOW()');  // টেস্ট করার জন্ন একটা নরমাল টাইম কোয়েরি (FIND) পাঠানো হলো / await + pg package এর কারনে আউটপুট রেজাল্ট এ সেভ হয় । 
 
     console.log('PostgreSQL Connected:', result.rows[0].now);
 
