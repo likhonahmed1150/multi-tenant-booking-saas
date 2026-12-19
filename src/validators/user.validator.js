@@ -1,31 +1,41 @@
 const { z } = require('zod');
 
+
 const registerSchema = z.object({
-    name: z
-        .string({ required_error: 'Name is required' })
+    username: z
+        .string({ error: 'Name is required' })
         .trim()
-        .min(2, 'Name must be at least 2 characters'),
+        .min(2, 'Name must be at least 2 characters')
+        .max(100, 'Name must be at most 100 characters'),
 
     email: z
-        .string({ required_error: 'Email is required' })
+        .string({ error: 'Email is required' })
         .trim()
-        .email('Please provide a valid email address'),
+        .email('Please provide a valid email address')
+        .toLowerCase()
+        .max(250, 'email must be at most 250 characters'),
+
 
     password: z
-       .string({ required_error: 'Password is required' })
-         .min(6, 'Name must be at least 6 characters'),
-})
+        .string({ error: 'Password is required' })
+        .min(8, 'password must be at least 8 characters')
+        .max(72, 'password must be at most 72 characters'),
 
+    role: z
+        .enum(['customer', 'owner']).default('customer')
+})
 
 const loginSchema = z.object({
 
     email: z
-        .string({ required_error: 'Email is required' })
+        .string({ error: 'Email is required' })
         .trim()
-        .email('Please provide a valid email address'),
+        .email('Please provide a valid email address')
+        .toLowerCase(),
 
     password: z
-       .string({ required_error: 'Password is required' })
+        .string({ error: 'Password is required' })
+        .min(1, 'password must be at least 1 characters')
 })
 
-module.exports = { registerSchema , loginSchema,}
+module.exports = { registerSchema, loginSchema}

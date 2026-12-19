@@ -1,6 +1,6 @@
 require("dotenv").config()
 
-const { testConnection } = require('./src/DB/index')
+const { testConnection } = require('./src/db/index')
 
 const app = require('./src/app')
 
