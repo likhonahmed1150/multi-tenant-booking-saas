@@ -26,6 +26,7 @@ async function registerUser(req, res) {
     const user = result.rows[0];
 
 
+
     //  TOKEN  ///
     const token = tokenset(user);
     cookieSet(token, res)
@@ -75,7 +76,7 @@ async function loginUser(req, res) {
     cookieSet(token, res);
 
 
-    // SAFE-USER SET IN USER /// 
+    // SAFE-USER SET IN USER // !!!
     const { password_hash, ...safeUser } = user;
 
 

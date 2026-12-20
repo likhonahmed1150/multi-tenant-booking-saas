@@ -10,15 +10,15 @@ async function validateToken(req, res, next) {
 
   try {
     const decoded = await jwt.verify(token, process.env.JWT_KEY)
+  
     req.user = decoded;
 
-   return next()
+    return next()
 
   } catch (err) {
     throw new AppError(401, 'Unauthorized: invalid or expired token')
-
   }
 }
 
-module.exports = validateToken;
+module.exports = {validateToken};
 

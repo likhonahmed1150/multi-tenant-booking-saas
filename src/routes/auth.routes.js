@@ -7,7 +7,7 @@ const router = express.Router();
 
 
 router.post('/register', validate(registerSchema), registerUser)
-router.post('/login', validate(loginSchema), loginUser)
+router.post('/login', validate(loginSchema), loginUser) // token validate kora laglo na ?
 
 
 module.exports = router;
